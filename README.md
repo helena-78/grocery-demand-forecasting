@@ -12,9 +12,9 @@ Supermarkets must order products before they know how much they will sell. Too l
 The project follows the CRISP-DM process.
 
 ## Main results (2017 test data)
-- **RQ1:** LightGBM predicts daily sales with 27% lower RMSLE than "same day last week" (0.53 vs 0.73). Recent sales are the most important information, followed by promotions.
-- **RQ2:** sales peak on weekends and in December and more than doubled from 2013 to 2017. Weekday holidays raise sales, while weekend holidays lower them. A few families (GROCERY I, BEVERAGES, PRODUCE) make up most sales.
-- **RQ3:** the weekly alert model reaches average precision 0.82 (persistence rule 0.69, no skill 0.51). It catches 85% of high-demand weeks, and 70% of its alerts are correct.
+- **RQ1:** LightGBM predicts daily sales with 28% lower RMSLE than "same day last week" (0.53 vs 0.73). Recent sales are the most important information, followed by promotions.
+- **RQ2:** sales peak on weekends and in December and grew 135% from 2013 to 2017 (109% same-store across the 46 stores open since 2013). Weekday holidays raise sales, while weekend holidays lower them. A few families (GROCERY I, BEVERAGES, PRODUCE) make up most sales.
+- **RQ3:** the weekly alert model reaches average precision 0.77 (persistence rule 0.64, no skill 0.48) on open-store history. It catches 85% of high-demand weeks, and 64% of its alerts are correct.
 
 ## Files
 ```
@@ -40,5 +40,5 @@ Download these files into the folder `data/`:
 ## Limitations
 - Sales are not true demand: sales are lower when products are out of stock.
 - The data ends in 2017.
-- Because sales grow, the share of "high" weeks rises over time (42% to 51%).
+- Because sales grow, the share of "high" weeks rises over time (44% to 48%).
 - Results show prediction, not cause and effect.
