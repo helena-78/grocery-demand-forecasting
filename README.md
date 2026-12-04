@@ -12,9 +12,9 @@ Supermarkets must order products before they know how much they will sell. Too l
 The project follows the CRISP-DM process.
 
 ## Main results (2017 test data)
-- **RQ1:** LightGBM predicts daily sales with 28% lower RMSLE than "same day last week" (0.53 vs 0.73). Recent sales are the most important information, followed by promotions.
+- **RQ1:** LightGBM predicts daily sales with 28% lower RMSLE than "same day last week" (0.53 vs 0.73; Ridge regression baseline 0.55). Recent sales are the most important information, followed by promotions.
 - **RQ2:** sales peak on weekends and in December and grew 135% from 2013 to 2017 (109% same-store across the 46 stores open since 2013). Weekday holidays raise sales, while weekend holidays lower them. A few families (GROCERY I, BEVERAGES, PRODUCE) make up most sales.
-- **RQ3:** using a rolling 52-week threshold on open-store history (including Christmas weeks for exact 52-week lag alignment), the weekly alert model reaches average precision 0.56 (persistence rule 0.43, no skill 0.33) — a 30% relative AP lift over persistence. At the validation-tuned cutoff (0.30), it catches 75% of high-demand weeks with 46% precision (F1 0.57 vs 0.52 for persistence); at cutoff 0.50, precision rises to 58% at 41% recall.
+- **RQ3:** using a rolling 52-week threshold on open-store history (including Christmas weeks for exact 52-week lag alignment), the weekly alert model reaches average precision 0.61 (Logistic regression 0.50, persistence rule 0.43, no skill 0.33) — a 43% relative AP lift over persistence. At the validation-tuned cutoff (0.30), it catches 75% of high-demand weeks with 50% precision (F1 0.60 vs 0.52 for persistence); at cutoff 0.50, precision rises to 63% at 46% recall.
 
 ## Files
 ```
