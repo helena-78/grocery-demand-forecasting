@@ -7,14 +7,14 @@ Supermarkets must order products before they know how much they will sell. Too l
 
 1. **RQ1:** find which historical and calendar factors contribute most to predicting daily sales;
 2. **RQ2:** describe weekly patterns, yearly trends, seasonality, holiday effects and differences between stores and product families;
-3. **RQ3:** predict one week ahead whether a store-family's sales will be above the 75th percentile of its own past weekly sales (an "unusually high demand" alert).
+3. **RQ3:** predict one week ahead whether a store-family's sales will be above the 75th percentile of its own last 52 weeks of sales (an "unusually high demand" alert).
 
 The project follows the CRISP-DM process.
 
 ## Main results (2017 test data)
 - **RQ1:** LightGBM predicts daily sales with 28% lower RMSLE than "same day last week" (0.53 vs 0.73). Recent sales are the most important information, followed by promotions.
 - **RQ2:** sales peak on weekends and in December and grew 135% from 2013 to 2017 (109% same-store across the 46 stores open since 2013). Weekday holidays raise sales, while weekend holidays lower them. A few families (GROCERY I, BEVERAGES, PRODUCE) make up most sales.
-- **RQ3:** the weekly alert model reaches average precision 0.77 (persistence rule 0.64, no skill 0.48) on open-store history. It catches 85% of high-demand weeks, and 64% of its alerts are correct.
+- **RQ3:** using a rolling 52-week threshold on open-store history, the weekly alert model reaches average precision 0.56 (persistence rule 0.43, no skill 0.34) — a 29% relative AP lift over persistence. At the validation-tuned cutoff (0.30), it catches 74% of high-demand weeks with 47% precision (F1 0.57 vs 0.52 for persistence); at cutoff 0.50, precision rises to 59% at 40% recall.
 
 ## Files
 ```
@@ -40,5 +40,5 @@ Download these files into the folder `data/`:
 ## Limitations
 - Sales are not true demand: sales are lower when products are out of stock.
 - The data ends in 2017.
-- Because sales grow, the share of "high" weeks rises over time (44% to 48%).
+- Even with a rolling 52-week threshold, year-over-year growth and partial-year test coverage (Jan–Aug 2017) keep the share of "high" weeks slightly above 25% (27%–35%).
 - Results show prediction, not cause and effect.
